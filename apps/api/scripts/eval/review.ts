@@ -97,7 +97,7 @@ function writeCsv() {
             approved ? (review.reference_answer ?? draft.reference_answer) : "",
             approved ? draft.where_the_answer_is : "",
             review.status ?? "pending",
-            edited ? "drafted by Claude, edited by Gavin" : "drafted by Claude",
+            edited ? "drafted, edited during review" : "drafted",
         ];
     });
 
