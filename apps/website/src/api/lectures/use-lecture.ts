@@ -4,6 +4,7 @@ import { fetchKeyTerms, fetchSpanishTranscript, fetchSummary, fetchTranscript } 
 import type { GeneratedContentLanguage, LectureContentKind } from "./content";
 import { fetchProcessing, isProcessingActive, retryProcessing } from "./processing";
 import type { LectureProcessing } from "./processing";
+import { fetchResourceLinks } from "./resource-links";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 
@@ -35,6 +36,11 @@ export function contentQueryKey(
     }
 
     return [...key, kind] as const;
+}
+
+/** Keyed by the transcript's hash, so links are fetched again when the lecture is reprocessed. */
+export function resourceLinksQueryKey(userId: string, courseId: string, lectureId: string, transcriptHash: string) {
+    return [...lectureQueryKey(userId, courseId, lectureId), "resource-links", transcriptHash] as const;
 }
 
 export function processingRefetchInterval(processing: LectureProcessing | undefined) {
@@ -167,5 +173,16 @@ export function useRetryProcessing(courseId: string) {
                     queryKey: ["courses", userId],
                 }),
             ]),
+    });
+}
+
+export function useResourceLinks(courseId: string, lectureId: string, transcriptHash: string | undefined) {
+    const { apiFetch, userId, enabled } = useLectureAccount();
+
+    return useQuery({
+        queryKey: resourceLinksQueryKey(userId, courseId, lectureId, transcriptHash ?? ""),
+        queryFn: ({ signal }) => fetchResourceLinks(apiFetch, courseId, lectureId, signal),
+        enabled: enabled && transcriptHash !== undefined,
+        retry: false,
     });
 }
