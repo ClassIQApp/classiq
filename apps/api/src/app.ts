@@ -22,6 +22,8 @@ import { QuestionService } from "./core/qa/question-service.ts";
 import { PostgresQuizRepository } from "./core/quiz/postgres-quiz-repository.ts";
 import { QuizGenerator } from "./core/quiz/quiz-generator.ts";
 import { QuizService } from "./core/quiz/quiz-service.ts";
+import { PostgresResourceLinkRepository } from "./core/resource-links/postgres-resource-link-repository.ts";
+import { ResourceLinkService } from "./core/resource-links/resource-link-service.ts";
 import { PostgresStudyGuideRepository } from "./core/study-guide/postgres-study-guide-repository.ts";
 import { StudyGuideGenerator } from "./core/study-guide/study-guide-generator.ts";
 import { StudyGuideService } from "./core/study-guide/study-guide-service.ts";
@@ -130,6 +132,7 @@ export function createApp(getDb: () => Pool, options: AppOptions = {}): Hono<App
     let config: AuthConfig | undefined;
     let uploadStorage: UploadStorage | undefined;
     let contentIndexService: ContentIndexService | undefined;
+    let resourceLinkService: ResourceLinkService | undefined;
     let processing: ProcessingService | undefined;
     let invitationService: CourseInvitationService | undefined;
     let chatService: ChatService | undefined;
@@ -151,6 +154,8 @@ export function createApp(getDb: () => Pool, options: AppOptions = {}): Hono<App
         ));
 
     const getContentIndexService = () => (contentIndexService ??= new ContentIndexService(new PostgresContentIndexRepository(getDb())));
+
+    const getResourceLinkService = () => (resourceLinkService ??= new ResourceLinkService(new PostgresResourceLinkRepository(getDb())));
 
     const getLlmService = () => (llmService ??= createLlmService());
 
@@ -284,6 +289,7 @@ export function createApp(getDb: () => Pool, options: AppOptions = {}): Hono<App
         createContentRoutes<AppEnv>({
             requireCourseRole,
             getService: getContentIndexService,
+            getLinkService: getResourceLinkService,
         }),
     );
 

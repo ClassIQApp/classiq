@@ -31,6 +31,10 @@ const requireTestRole: MiddlewareHandler = async (c, next) => {
     await next();
 };
 
+function unusedLinkService(): never {
+    throw new Error("Resource links are not used by search");
+}
+
 function fixture(search: ContentIndexRepository["search"] = async () => [passage]) {
     const repository = {
         findSource: vi.fn(),
@@ -43,6 +47,7 @@ function fixture(search: ContentIndexRepository["search"] = async () => [passage
         "/courses",
         createContentRoutes({
             getService: () => new ContentIndexService(repository),
+            getLinkService: unusedLinkService,
             requireCourseRole: () => requireTestRole,
         }),
     );
@@ -57,7 +62,11 @@ function fixture(search: ContentIndexRepository["search"] = async () => [passage
 describe("content search router", () => {
     it("requires injected authorization at construction", () => {
         expect(() =>
-            createContentRoutes({ getService: () => new ContentIndexService(fixture().repository), requireCourseRole: undefined! }),
+            createContentRoutes({
+                getService: () => new ContentIndexService(fixture().repository),
+                getLinkService: unusedLinkService,
+                requireCourseRole: undefined!,
+            }),
         ).toThrow("authorization");
     });
 

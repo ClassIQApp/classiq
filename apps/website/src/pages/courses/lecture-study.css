@@ -338,6 +338,69 @@
     padding-bottom: var(--space-3);
 }
 
+.lecture-related-description {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+}
+
+.lecture-related-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lecture-related {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+}
+
+.lecture-related + .lecture-related {
+    border-top: var(--border-width) solid var(--color-border);
+}
+
+.lecture-related .lecture-timestamp {
+    padding-top: var(--space-0-5);
+}
+
+.lecture-related-resources {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.lecture-related-resource {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font-size: var(--text-sm);
+    text-align: start;
+    cursor: pointer;
+}
+
+.lecture-related-resource > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lecture-related-resource:hover > span {
+    text-decoration: underline;
+}
+
+.lecture-related-resource:disabled {
+    cursor: progress;
+    opacity: 0.7;
+}
+
 .lecture-timestamp {
     display: inline-flex;
     align-items: center;
@@ -744,8 +807,12 @@
         order: 4;
     }
 
-    .lecture-aside .lecture-resources {
+    .lecture-related-card {
         order: 5;
+    }
+
+    .lecture-aside .lecture-resources {
+        order: 6;
     }
 }
 

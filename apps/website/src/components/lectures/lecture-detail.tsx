@@ -9,6 +9,7 @@ import LectureStatus from "./lecture-status";
 import ProcessingNotice from "./processing-notice";
 import RecordingPlayer from "./recording-player";
 import type { SeekRequest } from "./recording-player";
+import RelatedMaterials from "./related-materials";
 import TranscriptView from "./transcript-view";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { useCallback, useRef, useState } from "react";
@@ -102,6 +103,12 @@ export default function LectureDetail({ courseId, lecture, role, startSeconds, o
                     <aside className="lecture-aside" aria-label="Lecture materials">
                         <SummarySection content={content} {...context} />
                         <KeyTermsSection content={content} onSeek={seekTo} {...context} />
+                        <RelatedMaterials
+                            courseId={courseId}
+                            lectureId={lecture.id}
+                            transcriptHash={content.transcript.data?.contentHash}
+                            onSeek={seekTo}
+                        />
                         {resources}
                     </aside>
                 </div>
