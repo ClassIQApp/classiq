@@ -44,7 +44,7 @@ test("synthesizes both real workflow artifacts offline with bounded tasks and sc
     }
 });
 
-test("explicit runtime synthesis wires secrets, media permissions, expiry repair and alarms with environment configuration", () => {
+test("explicit runtime synthesis wires secrets, media permissions and expiry repair without paid alarms", () => {
     const outdir = mkdtempSync(path.join(tmpdir(), "classiq-live-synth-"));
     try {
         const app = new App({ outdir });
@@ -67,7 +67,7 @@ test("explicit runtime synthesis wires secrets, media permissions, expiry repair
         });
         const template = Template.fromStack(stack);
         template.resourceCountIs("AWS::Lambda::Function", 16);
-        template.resourceCountIs("AWS::CloudWatch::Alarm", 4);
+        template.resourceCountIs("AWS::CloudWatch::Alarm", 0);
         template.resourceCountIs("AWS::Events::Rule", 1);
         template.hasResourceProperties("AWS::Lambda::Function", { Handler: "stages.reconcileProcessing", Timeout: 60 });
         template.hasResourceProperties("AWS::Lambda::Function", {

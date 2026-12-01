@@ -107,8 +107,6 @@ export class Processing extends Construct {
             const invoke = new PolicyStatement({ actions: ["lambda:InvokeFunction"], resources: functions.map((fn) => fn.functionArn) });
             machine.addToRolePolicy(invoke);
             PermissionsBoundary.of(machine.role).apply(new ManagedPolicy(this, `${pipeline}MachineBoundary`, { statements: [invoke] }));
-            machine.metricFailed().createAlarm(this, `${pipeline}Failed`, { threshold: 1, evaluationPeriods: 1 });
-            machine.metricTimedOut().createAlarm(this, `${pipeline}TimedOut`, { threshold: 1, evaluationPeriods: 1 });
             this.machines.push(machine);
         }
         if (props.runtime) {
